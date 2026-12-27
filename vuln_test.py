@@ -483,6 +483,7 @@ def test_oob(sock, ifidx, target_ip):
 
         cid = opts.get(OPT_CLIENTID, b'')
         iaid = extract_iaid(opts.get(OPT_IA_NA, b''))
+        print(f'    Solicit from {src}')
 
         pkt = craft_oob_advertise(txid, cid, iaid)
         print(f'    Sending OOB Advertise ({len(pkt)} bytes)')
@@ -631,6 +632,7 @@ def test_overflow(sock, ifidx, target_ip):
 
         cid = opts.get(OPT_CLIENTID, b'')
         iaid = extract_iaid(opts.get(OPT_IA_NA, b''))
+        print(f'    Solicit from {src}')
 
         pkt = craft_overflow_advertise(txid, cid, iaid)
         print(f'    Sending overflow Advertise ({len(pkt)} bytes, 9 DNS opts)')
