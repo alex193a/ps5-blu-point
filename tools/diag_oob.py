@@ -156,8 +156,6 @@ DB8_ADDR = socket.inet_pton(socket.AF_INET6, '2001:db8::34')
 RA_PFX8 = b'\x20\x01\x0d\x20\x00\x00\x00\x00'
 
 VARIANTS = [
-    ('wf-2044-toppad',    lambda t, c, i: _wf_2044(t, c, i, RA_ADDR)),
-    ('wf-innerpad-s',     lambda t, c, i: _wf_innerpad(t, c, i, pad_len=40)),
     ('wf-innerpad-2044',  lambda t, c, i: _wf_innerpad(t, c, i, total=2044)),
     ('oob-small-ra',      lambda t, c, i: _oob_small(t, c, i)),
     ('oob-multi-iaddr',   lambda t, c, i: _oob_multi_iaddr(t, c, i)),
@@ -167,13 +165,13 @@ VARIANTS = [
     ('oob-7ffc-pad',      lambda t, c, i: _oob(t, c, i, RA_PFX8,
                                                pre=_status_opt() + _dns_opt(),
                                                pad_type=0x7FFC)),
-    ('oob-raprefix',      lambda t, c, i: _oob(t, c, i, RA_PFX8)),
+    ('wf-innerpad-s',     lambda t, c, i: _wf_innerpad(t, c, i, pad_len=40)),
     ('wf-ra-dns',         lambda t, c, i: _wf(t, c, i, RA_ADDR, True)),
 ]
 
 
 def _reply(txid, cid, iaid):
-    d = iaid + struct.pack('>II', 1, 2)
+    d = iaid + struct.pack('>II', 1800, 2880)
     d += dhcp6_option(OPT_IA_ADDR, RA_ADDR + struct.pack('>II', 3600, 7200))
     opts = dhcp6_option(OPT_CLIENTID, cid) + dhcp6_option(OPT_SERVERID, server_duid())
     opts += dhcp6_option(OPT_IA_NA, d) + _status_opt() + _dns_opt()
