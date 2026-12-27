@@ -155,18 +155,11 @@ RA_ADDR = socket.inet_pton(socket.AF_INET6, '2001:0d20::34')
 DB8_ADDR = socket.inet_pton(socket.AF_INET6, '2001:db8::34')
 RA_PFX8 = b'\x20\x01\x0d\x20\x00\x00\x00\x00'
 
-VARIANTS = [
-    ('wf-innerpad-2044',  lambda t, c, i: _wf_innerpad(t, c, i, total=2044)),
-    ('oob-small-ra',      lambda t, c, i: _oob_small(t, c, i)),
-    ('oob-multi-iaddr',   lambda t, c, i: _oob_multi_iaddr(t, c, i)),
-    ('oob-statuspad',     lambda t, c, i: _oob(t, c, i, RA_PFX8,
-                                               pre=_status_opt() + _dns_opt(),
-                                               pad_type=0x000D)),
-    ('oob-7ffc-pad',      lambda t, c, i: _oob(t, c, i, RA_PFX8,
-                                               pre=_status_opt() + _dns_opt(),
-                                               pad_type=0x7FFC)),
-    ('wf-innerpad-s',     lambda t, c, i: _wf_innerpad(t, c, i, pad_len=40)),
-    ('wf-ra-dns',         lambda t, c, i: _wf(t, c, i, RA_ADDR, True)),
+SIZE_SCAN = [1452, 1453, 1500, 1600, 1800, 2044, 1400, 1280, 1024, 600, 200]
+
+VARIANTS = [(f'wf-size-{n}', (lambda n: lambda t, c, i: _wf_innerpad(t, c, i, total=n))(n))
+            for n in SIZE_SCAN] + [
+    ('wf-ra-dns', lambda t, c, i: _wf(t, c, i, RA_ADDR, True)),
 ]
 
 
